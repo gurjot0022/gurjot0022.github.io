@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gurjot Singh — Junior DevOps Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --border: rgba(255,255,255,0.07);
+      --accent: #00ffc6;
+      --accent2: #7b5ea7;
+      --text: #e8e8f0;
+      --muted: #666680;
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-display);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,198,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,198,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glow orb */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(0,255,198,0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      background: rgba(10,10,15,0.8);
+    }
+
+    .logo {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 36px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      font-size: 13px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    nav ul li a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-content { max-width: 760px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,255,198,0.07);
+      border: 1px solid rgba(0,255,198,0.2);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 32px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .badge-dot {
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+
+    h1 .hi { color: var(--muted); font-weight: 400; font-size: 0.55em; display: block; letter-spacing: 0; margin-bottom: 4px; }
+    h1 .name { color: var(--text); }
+    h1 .name span { color: var(--accent); }
+
+    .tagline {
+      margin-top: 24px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+
+    .tagline strong { color: var(--accent2); font-weight: 500; }
+
+    .cta-group {
+      margin-top: 44px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0a0f;
+      font-weight: 500;
+    }
+    .btn-primary:hover { box-shadow: 0 0 24px rgba(0,255,198,0.35); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 60px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 48px;
+      color: var(--text);
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(0,255,198,0.3);
+      transform: translateY(-2px);
+    }
+
+    .skill-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .skill-name {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-text {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-family: var(--font-mono);
+    }
+
+    .about-text p + p { margin-top: 16px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px 20px;
+    }
+
+    .stat-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 32px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 100%;
+    }
+
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 700px) {
+      nav { padding: 16px 24px; }
+      nav ul { gap: 20px; }
+      .hero, section { padding-left: 24px; padding-right: 24px; }
+      .about-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">GS/</div>
+  <ul>
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Available for opportunities
+    </div>
+    <h1>
+      <span class="hi">Hello, I am</span>
+      <span class="name">Gurjot <span>Singh</span></span>
+    </h1>
+    <p class="tagline">
+      A <strong>Junior DevOps Engineer</strong> passionate about<br/>
+      CI/CD pipelines · cloud infrastructure · automation
+    </p>
+    <div class="cta-group">
+      <a href="#skills" class="btn btn-primary">↓ Explore my skills</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <p class="section-label">// ABOUT ME</p>
+  <h2>Building reliable systems,<br/>one pipeline at a time.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm Gurjot Singh, a junior DevOps engineer with a drive for automating everything, shipping faster, and keeping systems healthy around the clock.</p>
+      <p>I enjoy bridging the gap between development and operations — making deployments smoother, infrastructure more resilient, and teams happier.</p>
+      <p>Currently learning and growing every day through hands-on projects, open source, and real-world challenges.</p>
+    </div>
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-num">CI/CD</div>
+        <div class="stat-label">Pipelines built</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">☁️</div>
+        <div class="stat-label">Cloud-first mindset</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">IaC</div>
+        <div class="stat-label">Infrastructure as Code</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Uptime obsession</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <p class="section-label">// SKILLS & TOOLS</p>
+  <h2>My DevOps toolkit</h2>
+  <div class="skills-grid">
+    <div class="skill-card"><span class="skill-icon">🐳</span><span class="skill-name">Docker</span></div>
+    <div class="skill-card"><span class="skill-icon">☸️</span><span class="skill-name">Kubernetes</span></div>
+    <div class="skill-card"><span class="skill-icon">🔁</span><span class="skill-name">CI/CD (GitHub Actions)</span></div>
+    <div class="skill-card"><span class="skill-icon">🏗️</span><span class="skill-name">Terraform</span></div>
+    <div class="skill-card"><span class="skill-icon">☁️</span><span class="skill-name">AWS / GCP</span></div>
+    <div class="skill-card"><span class="skill-icon">🐧</span><span class="skill-name">Linux</span></div>
+    <div class="skill-card"><span class="skill-icon">🐍</span><span class="skill-name">Python / Bash</span></div>
+    <div class="skill-card"><span class="skill-icon">📊</span><span class="skill-name">Prometheus & Grafana</span></div>
+    <div class="skill-card"><span class="skill-icon">🔧</span><span class="skill-name">Ansible</span></div>
+    <div class="skill-card"><span class="skill-icon">🗂️</span><span class="skill-name">Git & GitHub</span></div>
+    <div class="skill-card"><span class="skill-icon">🔒</span><span class="skill-name">Security basics</span></div>
+    <div class="skill-card"><span class="skill-icon">📦</span><span class="skill-name">Nginx / Apache</span></div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <p class="section-label">// CONTACT</p>
+  <h2>Let's work together</h2>
+  <p style="font-family: var(--font-mono); font-size: 15px; color: var(--muted); margin-bottom: 32px; line-height: 1.8; max-width: 560px;">
+    Open to internships, junior roles, and freelance DevOps projects.<br/>
+    Feel free to reach out — I'd love to connect!
+  </p>
+  <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+    <a href="mailto:gurjot@example.com" class="btn btn-primary">✉ gurjot@example.com</a>
+    <a href="https://github.com/" class="btn btn-ghost">GitHub ↗</a>
+    <a href="https://linkedin.com/" class="btn btn-ghost">LinkedIn ↗</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Gurjot Singh</span>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
